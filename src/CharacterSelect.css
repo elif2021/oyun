@@ -1,0 +1,838 @@
+/* Karakter Seçim Ekranı - Mor Arka Fon */
+
+.character-select-container {
+  height: 100vh;
+  width: 100vw;
+  max-width: 100%;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at center, #1b0033 0%, #0f0026 60%, #060012 100%),
+    radial-gradient(circle at 30% 30%, rgba(173, 127, 255, 0.1), transparent 40%),
+    radial-gradient(circle at 70% 40%, rgba(255, 100, 200, 0.08), transparent 45%),
+    radial-gradient(circle at 50% 70%, rgba(0, 255, 255, 0.05), transparent 50%);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 20px;
+  color: #ffffff;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+/* Yıldızlı arka plan efekti */
+.character-select-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="1" fill="white" opacity="0.3"/><circle cx="80" cy="40" r="0.5" fill="white" opacity="0.4"/><circle cx="40" cy="80" r="1.5" fill="white" opacity="0.2"/><circle cx="90" cy="90" r="0.8" fill="white" opacity="0.3"/><circle cx="10" cy="60" r="0.7" fill="white" opacity="0.25"/><circle cx="70" cy="10" r="1.2" fill="white" opacity="0.35"/></svg>') repeat;
+  animation: stars 25s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes stars {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-100px); }
+}
+
+/* İçerik z-index */
+.character-select-container > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Başlık stileri */
+.character-select-container h1 {
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: bold;
+  text-align: center;
+  background: linear-gradient(45deg, #00d4ff, #ff00ff, #ffff00, #00d4ff);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 1rem;
+  text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+  animation: gradientShift 3s ease-in-out infinite, glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes glow {
+  from { filter: brightness(1) drop-shadow(0 0 10px rgba(0, 212, 255, 0.3)); }
+  to { filter: brightness(1.3) drop-shadow(0 0 20px rgba(0, 212, 255, 0.6)); }
+}
+
+/* Alt yazı */
+.character-select-container p {
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  text-align: center;
+  color: #a0a0ff;
+  opacity: 0.9;
+  margin-bottom: 2rem;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Seçim Seçenekleri */
+.selection-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  max-width: 800px;
+  width: 100%;
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+.option-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(15px);
+  border: 2px solid rgba(0, 212, 255, 0.3);
+  border-radius: 20px;
+  padding: 40px 30px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.option-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent 40%, rgba(0, 212, 255, 0.1) 50%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.option-card:hover::before {
+  opacity: 1;
+  animation: shine 1s ease-in-out;
+}
+
+.option-card:hover {
+  transform: translateY(-10px) scale(1.05);
+  border-color: #00d4ff;
+  box-shadow: 0 20px 40px rgba(0, 212, 255, 0.3);
+}
+
+.option-icon {
+  font-size: 4rem;
+  color: #00d4ff;
+  margin-bottom: 20px;
+  transition: transform 0.3s ease;
+}
+
+.option-card:hover .option-icon {
+  transform: scale(1.2) rotate(10deg);
+}
+
+.option-card h3 {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #ffffff;
+  margin-bottom: 15px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.option-card p {
+  font-size: 1rem;
+  color: #a0a0ff;
+  opacity: 0.9;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Geri Dön Butonu */
+.creator-content {
+  width: 100%;
+  max-width: 1200px;
+  padding-top: 20px;
+}
+
+.back-button {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid #a0a0ff;
+  border-radius: 12px;
+  color: #ffffff;
+  padding: 12px 24px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 30px;
+  backdrop-filter: blur(10px);
+}
+
+.back-button:hover {
+  background: rgba(160, 160, 255, 0.2);
+  border-color: #00d4ff;
+  transform: translateX(-5px);
+}
+
+/* Karakter Yaratıcısı */
+.character-creator {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(15px);
+  border: 2px solid rgba(0, 212, 255, 0.3);
+  border-radius: 20px;
+  padding: 40px;
+  text-align: left;
+  min-height: auto;
+  margin-bottom: 20px;
+}
+
+.creator-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+/* Form Grupları */
+.form-group {
+  margin-bottom: 25px;
+}
+
+.form-group label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #00d4ff;
+  margin-bottom: 10px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.form-group input[type="text"] {
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(0, 212, 255, 0.3);
+  border-radius: 12px;
+  color: #ffffff;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.form-group input[type="text"]:focus {
+  outline: none;
+  border-color: #00d4ff;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+}
+
+/* Renk Seçenekleri */
+.color-options {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.color-option {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 3px solid transparent;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.color-option:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+}
+
+.color-option.selected {
+  border-color: #ffffff;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+  transform: scale(1.15);
+}
+
+.color-option.selected::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 1.2rem;
+  text-shadow: 0 0 5px rgba(0, 0, 0, 0.8);
+}
+
+/* Özellik Barları */
+.stats-section {
+  grid-column: 1 / -1;
+  margin: 20px 0;
+}
+
+.stats-section h3 {
+  color: #00d4ff;
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+  text-align: center;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.stat-group {
+  margin-bottom: 20px;
+}
+
+.stat-group label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #a0a0ff;
+  margin-bottom: 8px;
+}
+
+.stat-slider {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  outline: none;
+  transition: all 0.3s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.stat-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #00d4ff, #ff00ff);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+.stat-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.8);
+}
+
+.stat-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #00d4ff, #ff00ff);
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+/* Silah Seçimi */
+.weapon-select {
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(0, 212, 255, 0.3);
+  border-radius: 12px;
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.weapon-select:focus {
+  outline: none;
+  border-color: #00d4ff;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+}
+
+.weapon-select option {
+  background: #1b0033;
+  color: #ffffff;
+  padding: 10px;
+}
+
+/* Karakter Önizlemesi */
+.character-preview {
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(0, 212, 255, 0.2);
+  border-radius: 15px;
+  padding: 25px;
+  text-align: center;
+  margin: 20px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.character-preview::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(0, 212, 255, 0.1), transparent 70%);
+  animation: energyField 3s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes energyField {
+  0% { transform: scale(0.9); opacity: 0.3; }
+  100% { transform: scale(1.1); opacity: 0.7; }
+}
+
+.character-preview h3 {
+  color: #00d4ff;
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Karakter Avatar Container */
+.character-avatar {
+  position: relative;
+  display: inline-block;
+  margin: 15px 0;
+}
+
+/* Ana Robot */
+.preview-robot {
+  font-size: 4rem;
+  margin: 0;
+  filter: drop-shadow(0 0 15px currentColor);
+  animation: robotFloat 3s ease-in-out infinite;
+  transition: all 0.5s ease;
+  position: relative;
+  z-index: 3;
+}
+
+@keyframes robotFloat {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-10px) scale(1.05); }
+}
+
+/* Güç Seviyesi Efektleri */
+.robot-weak {
+  opacity: 0.7;
+  filter: drop-shadow(0 0 5px currentColor) brightness(0.8);
+}
+
+.robot-normal {
+  opacity: 0.9;
+  filter: drop-shadow(0 0 10px currentColor);
+}
+
+.robot-strong {
+  opacity: 1;
+  filter: drop-shadow(0 0 20px currentColor) brightness(1.2);
+  animation: robotFloat 2s ease-in-out infinite, powerPulse 1.5s ease-in-out infinite;
+}
+
+.robot-legendary {
+  opacity: 1;
+  filter: drop-shadow(0 0 30px currentColor) brightness(1.5) saturate(1.3);
+  animation: robotFloat 1.5s ease-in-out infinite, legendaryPulse 1s ease-in-out infinite;
+}
+
+@keyframes powerPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+@keyframes legendaryPulse {
+  0%, 100% { 
+    transform: scale(1); 
+    filter: drop-shadow(0 0 30px currentColor) brightness(1.5) hue-rotate(0deg);
+  }
+  33% { 
+    transform: scale(1.15); 
+    filter: drop-shadow(0 0 40px currentColor) brightness(1.7) hue-rotate(120deg);
+  }
+  66% { 
+    transform: scale(1.1); 
+    filter: drop-shadow(0 0 35px currentColor) brightness(1.6) hue-rotate(240deg);
+  }
+}
+
+/* Silah Efektleri */
+.weapon-effect {
+  position: absolute;
+  font-size: 1.5rem;
+  animation: weaponFloat 2s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px currentColor);
+}
+
+.weapon-laser {
+  top: -10px;
+  right: -15px;
+  color: #ff0000;
+  animation: weaponFloat 2s ease-in-out infinite, laserGlow 1s ease-in-out infinite alternate;
+}
+
+.weapon-plasma {
+  top: -5px;
+  right: -20px;
+  color: #00ffff;
+  animation: weaponFloat 2s ease-in-out infinite, plasmaCharge 1.5s ease-in-out infinite, plasmaThrow 2s ease-in-out infinite;
+}
+
+.weapon-missile {
+  top: -15px;
+  right: -10px;
+  color: #ffaa00;
+  animation: weaponFloat 2s ease-in-out infinite, missileReady 2s ease-in-out infinite;
+}
+
+.weapon-sword {
+  top: -20px;
+  right: -5px;
+  color: #ffffff;
+  animation: weaponFloat 2s ease-in-out infinite, swordGleam 3s ease-in-out infinite;
+}
+
+.weapon-cannon {
+  top: -10px;
+  right: -25px;
+  color: #ff6600;
+  animation: weaponFloat 2s ease-in-out infinite, cannonCharge 2.5s ease-in-out infinite;
+}
+
+@keyframes weaponFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-5px) rotate(5deg); }
+}
+
+@keyframes laserGlow {
+  0% { filter: drop-shadow(0 0 5px #ff0000) brightness(1); }
+  100% { filter: drop-shadow(0 0 15px #ff0000) brightness(1.5); }
+}
+
+@keyframes plasmaCharge {
+  0%, 100% { 
+    transform: scale(1) rotate(0deg); 
+    filter: hue-rotate(0deg) drop-shadow(0 0 8px currentColor) brightness(1); 
+  }
+  25% { 
+    transform: scale(1.1) rotate(90deg); 
+    filter: hue-rotate(90deg) drop-shadow(0 0 12px currentColor) brightness(1.2); 
+  }
+  50% { 
+    transform: scale(1.2) rotate(180deg); 
+    filter: hue-rotate(180deg) drop-shadow(0 0 16px currentColor) brightness(1.4); 
+  }
+  75% { 
+    transform: scale(1.1) rotate(270deg); 
+    filter: hue-rotate(270deg) drop-shadow(0 0 12px currentColor) brightness(1.2); 
+  }
+}
+
+@keyframes plasmaThrow {
+  0% { transform: translateY(0px) rotateZ(0deg); }
+  25% { transform: translateY(-3px) rotateZ(-10deg); }
+  50% { transform: translateY(-5px) rotateZ(-15deg); }
+  75% { transform: translateY(-3px) rotateZ(-5deg); }
+  100% { transform: translateY(0px) rotateZ(0deg); }
+}
+
+@keyframes missileReady {
+  0%, 90% { opacity: 1; }
+  95% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+@keyframes swordGleam {
+  0%, 100% { filter: drop-shadow(0 0 5px #ffffff) brightness(1); }
+  50% { filter: drop-shadow(0 0 20px #ffffff) brightness(2); }
+}
+
+@keyframes cannonCharge {
+  0% { transform: scale(1); filter: brightness(1); }
+  70% { transform: scale(1); filter: brightness(1); }
+  80% { transform: scale(1.1); filter: brightness(1.3); }
+  90% { transform: scale(1.2); filter: brightness(1.5); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+
+/* Enerji Parçacıkları */
+.energy-particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: currentColor;
+  border-radius: 50%;
+  animation: particleFloat 4s linear infinite;
+  opacity: 0.6;
+}
+
+.particle:nth-child(1) { left: 10%; animation-delay: 0s; }
+.particle:nth-child(2) { left: 30%; animation-delay: 1s; }
+.particle:nth-child(3) { left: 50%; animation-delay: 2s; }
+.particle:nth-child(4) { left: 70%; animation-delay: 3s; }
+.particle:nth-child(5) { left: 90%; animation-delay: 0.5s; }
+
+@keyframes particleFloat {
+  0% { 
+    transform: translateY(100px) scale(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+    transform: translateY(80px) scale(1);
+  }
+  90% {
+    opacity: 0.6;
+    transform: translateY(-80px) scale(1);
+  }
+  100% { 
+    transform: translateY(-100px) scale(0);
+    opacity: 0;
+  }
+}
+
+.preview-info p {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.preview-stats {
+  display: flex;
+  justify-content: space-around;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.preview-stats span {
+  background: rgba(0, 212, 255, 0.2);
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #ffffff;
+  border: 1px solid rgba(0, 212, 255, 0.3);
+}
+
+/* Güç Seviyesi Badge */
+.power-level {
+  margin-top: 15px;
+}
+
+.power-badge {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border: 2px solid;
+  animation: badgeGlow 2s ease-in-out infinite alternate;
+}
+
+.power-weak {
+  background: rgba(128, 128, 128, 0.2);
+  border-color: #808080;
+  color: #c0c0c0;
+  animation: none;
+}
+
+.power-normal {
+  background: rgba(0, 212, 255, 0.2);
+  border-color: #00d4ff;
+  color: #00d4ff;
+}
+
+.power-strong {
+  background: rgba(255, 165, 0, 0.2);
+  border-color: #ffa500;
+  color: #ffa500;
+  animation: badgeGlow 1.5s ease-in-out infinite alternate;
+}
+
+.power-legendary {
+  background: linear-gradient(45deg, rgba(255, 0, 255, 0.2), rgba(255, 215, 0, 0.2));
+  border-color: #ff00ff;
+  color: #ffd700;
+  animation: legendaryBadge 1s ease-in-out infinite alternate;
+}
+
+@keyframes badgeGlow {
+  0% { box-shadow: 0 0 5px currentColor; }
+  100% { box-shadow: 0 0 15px currentColor, 0 0 25px currentColor; }
+}
+
+@keyframes legendaryBadge {
+  0% { 
+    box-shadow: 0 0 10px #ff00ff, 0 0 20px #ffd700;
+    border-color: #ff00ff;
+  }
+  100% { 
+    box-shadow: 0 0 20px #ffd700, 0 0 30px #ff00ff;
+    border-color: #ffd700;
+  }
+}
+
+/* Kaydet Butonu */
+.save-character-btn {
+  grid-column: 1 / -1;
+  background: linear-gradient(45deg, #00d4ff, #ff00ff);
+  border: none;
+  border-radius: 15px;
+  color: #ffffff;
+  padding: 15px 30px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 5px 20px rgba(0, 212, 255, 0.3);
+  margin-top: 20px;
+}
+
+.save-character-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 10px 30px rgba(0, 212, 255, 0.5);
+  filter: brightness(1.1);
+}
+
+.save-character-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+@keyframes shine {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* SVG Robot Animasyonları */
+@keyframes robotFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes legendaryFloat {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-12px) scale(1.05); }
+}
+
+/* Responsive tasarım */
+@media (max-width: 768px) {
+  .character-select-container {
+    padding: 15px;
+    background-attachment: scroll; /* Mobilde fixed sorun yaratabilir */
+  }
+  
+  .character-select-container h1 {
+    font-size: clamp(1.8rem, 6vw, 3rem);
+    margin-bottom: 0.8rem;
+  }
+  
+  .character-select-container p {
+    font-size: clamp(0.9rem, 3vw, 1.2rem);
+    margin-bottom: 1.5rem;
+  }
+
+  /* Karakter yaratıcısı mobil uyum */
+  .creator-form {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .character-creator {
+    padding: 20px;
+  }
+
+  .color-options {
+    justify-content: center;
+  }
+
+  .preview-stats {
+    justify-content: center;
+  }
+
+  .save-character-btn {
+    padding: 12px 20px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .character-select-container {
+    padding: 10px;
+    background-attachment: scroll;
+    height: 100vh;
+    height: 100dvh; /* Dinamik viewport height (modern tarayıcılar) */
+  }
+  
+  .character-select-container h1 {
+    font-size: clamp(1.5rem, 7vw, 2.5rem);
+    margin-bottom: 0.6rem;
+  }
+
+  .character-creator {
+    padding: 15px;
+  }
+
+  .form-group input[type="text"],
+  .weapon-select {
+    padding: 10px 12px;
+    font-size: 0.9rem;
+  }
+
+  .color-option {
+    width: 35px;
+    height: 35px;
+  }
+
+  .preview-robot {
+    font-size: 3rem;
+  }
+
+  .save-character-btn {
+    padding: 10px 15px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Mobil tarayıcılar için viewport fix */
+@media screen and (max-width: 768px) {
+  .character-select-container {
+    min-height: -webkit-fill-available;
+    height: -webkit-fill-available;
+  }
+}

@@ -1,0 +1,265 @@
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100vw;
+  background-color: #000;
+  position: relative;
+  overflow: hidden; /* animasyonlar taşarsa temiz dursun */
+}
+ /* === Yıldız Alanı === */
+
+.stars {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* === Tek bir yıldız === */
+/* === Tek bir yıldız (CSS ile çizilmiş yıldız şekli) === */
+.star {
+  position: absolute;
+  width: 0;
+  height: 0;
+  top: 0;
+  left: 0;
+  color: rgb(3, 24, 86);
+  font-size: 24px;
+  z-index: 1;
+  animation: star-fall linear infinite;
+}
+
+.star::before {
+  content: "★";
+  font-size: 1.5rem;
+color: hsl(calc(40 + 40 * var(--i)), 100%, 75%);
+  text-shadow:
+    0 0 4px white,
+    0 0 8px #ffe,
+    0 0 16px #ffd;
+  animation: star-glow 2s ease-in-out infinite;
+  display: inline-block;
+}
+
+
+/* === Yıldız düşme animasyonu === */
+@keyframes star-fall {
+  0% {
+    transform: rotate(30deg) translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(30deg) translateY(120vh);
+    opacity: 0;
+  }
+}
+
+
+@keyframes star-glow {
+  0%, 100% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+/* === Optimus Prime Mesajı === */
+.typewriter-line {
+  white-space: pre-wrap;
+  margin: 0.4rem 0;
+}
+
+.typewriter-container {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 10vh; /* Yazı boyutu içeri sığacak şekilde ayarlandı */
+  font-family: 'Orbitron', sans-serif;
+  color: #e5e6e9;
+  text-align: center;
+  line-height: 1.2;
+  z-index: 3;
+  white-space: pre-wrap;
+  filter: drop-shadow(0 0 6px #00eaff);
+  backdrop-filter: blur(2px);
+  text-shadow:
+    0 0 4px #193b94,
+    0 0 8px #1c44d1,
+    0 0 14px #2a68ff;
+  pointer-events: none;
+}
+
+
+.typewriter-char {
+  opacity: 0;
+  display: inline-block;
+  animation: typewriterReveal 0.05s forwards, typewriterGlow 2s ease-in-out infinite;
+  color: #e5e6e9;
+  text-shadow:
+    0 0 4px #193b94,
+    0 0 8px #1c44d1,
+    0 0 14px #2a68ff;
+}
+
+@keyframes typewriterReveal {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes typewriterGlow {
+  0%, 100% {
+    text-shadow:
+      0 0 4px #193b94,
+      0 0 8px #1c44d1,
+      0 0 14px #2a68ff;
+    transform: scale(1);
+  }
+  50% {
+    text-shadow:
+      0 0 6px #3c6eff,
+      0 0 12px #508dff,
+      0 0 20px #72aaff;
+    transform: scale(1.05);
+  }
+}
+
+
+
+
+
+
+
+
+/* === ANİMASYONLU BUTON (Lottie kapsayıcı) === */
+.login-toggle-button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* ortala */
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 150px;
+  height: 150px;
+  transition: transform 0.4s ease;
+}
+.login-toggle-button:hover {
+  transform: translate(-50%, -50%) scale(1.1) rotate(6deg);
+}
+/* === Lottie animasyon boyutu === */
+.animated-icon {
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* tıklanabilirlik butonda kalsın */
+}
+.login-toggle-button:hover .animated-icon {
+  filter: drop-shadow(0 0 10px #00c2ff);
+  transform: scale(1.05);
+}
+
+.login-form {
+  background: rgba(10, 15, 40, 0.4); /* lacivert cam efekti */
+  backdrop-filter: blur(12px);
+  border: 2px solid rgba(0, 194, 255, 0.3);
+  border-radius: 16px;
+  box-shadow: 0 0 12px rgba(28, 68, 209, 0.5);
+  padding: 2rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  min-width: clamp(280px, 60vw, 400px);
+  z-index: 4;
+  animation: fadeInZoom 1.2s ease-out forwards;
+  opacity: 0;
+}
+
+/* Başlık */
+.login-form h2 {
+  margin: 0 0 0.5rem 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  text-align: center;
+  color: #e5e6e9;
+  text-shadow: 0 0 6px #00c2ff, 0 0 12px #1c44d1;
+}
+
+/* Inputlar */
+.login-form input {
+  padding: 0.8rem;
+  border: 2px solid #1c44d1;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 1rem;
+  outline: none;
+  transition: border 0.3s, box-shadow 0.3s;
+}
+.login-form input:focus {
+  border-color: #00c2ff;
+  box-shadow: 0 0 8px #00c2ff;
+}
+
+/* Buton */
+.login-form button {
+  padding: 0.9rem;
+  background: linear-gradient(145deg, #021b37, #201f6d);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.login-form button:hover {
+  background: #010844;
+  box-shadow: 0 0 12px #00c2ff, 0 0 24px #1c44d1;
+}
+
+/* Hata mesajı */
+.error {
+  color: #ff6b6b;
+  font-size: 0.95rem;
+  text-align: center;
+  text-shadow: 0 0 4px #ff0000;
+}
+
+
+@keyframes fadeInZoom {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.login-form.animated {
+  opacity: 0;
+  animation: fadeInZoom 1.2s ease-out forwards;
+  animation-delay: 0.5s;
+  animation-fill-mode: both;
+}
+
